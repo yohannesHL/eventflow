@@ -36,3 +36,5 @@ export {
   ConcurrencyError,
   ReactorError,
 } from './errors.js'
+
+export { emit, schedule, retry, action, signal, pause, log, noop } from './effects.js'
