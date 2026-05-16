@@ -18,6 +18,50 @@ importers:
         specifier: ^3.2.0
         version: 3.2.4(@types/node@25.8.0)
 
+  apps/examples/ai-agent-workflow:
+    dependencies:
+      '@eventflow/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@eventflow/events':
+        specifier: workspace:*
+        version: link:../../../packages/events
+      zod:
+        specifier: ^3.25.0
+        version: 3.25.76
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+
+  apps/examples/venture-validation:
+    dependencies:
+      '@eventflow/client':
+        specifier: workspace:*
+        version: link:../../../packages/client
+      '@eventflow/core':
+        specifier: workspace:*
+        version: link:../../../packages/core
+      '@eventflow/events':
+        specifier: workspace:*
+        version: link:../../../packages/events
+      '@eventflow/postgres':
+        specifier: workspace:*
+        version: link:../../../packages/postgres
+      '@eventflow/testing':
+        specifier: workspace:*
+        version: link:../../../packages/testing
+      '@eventflow/worker':
+        specifier: workspace:*
+        version: link:../../../packages/worker
+      zod:
+        specifier: ^3.25.0
+        version: 3.25.76
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+
   packages/client:
     dependencies:
       '@eventflow/core':
