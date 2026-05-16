@@ -18,6 +18,25 @@ importers:
         specifier: ^3.2.0
         version: 3.2.4(@types/node@25.8.0)
 
+  packages/client:
+    dependencies:
+      '@eventflow/core':
+        specifier: workspace:*
+        version: link:../core
+      '@eventflow/postgres':
+        specifier: workspace:*
+        version: link:../postgres
+      '@eventflow/runtime':
+        specifier: workspace:*
+        version: link:../runtime
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.4(@types/node@25.8.0)
+
   packages/core:
     dependencies:
       zod:
