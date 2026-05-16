@@ -1,5 +1,4 @@
-export const VERSION = '0.1.0'
-
+// Types
 export type {
   BackoffStrategy,
   LogLevel,
@@ -29,6 +28,16 @@ export type {
   SignalEvent,
 } from './types/index.js'
 
+// Factories
+export { createWorkflow } from './workflow.js'
+export type { CreateWorkflowOptions } from './workflow.js'
+export { defineAction } from './action.js'
+export type { DefineActionOptions } from './action.js'
+
+// Effect builders
+export { emit, schedule, retry, action, signal, pause, log, noop } from './effects.js'
+
+// Errors
 export {
   EventFlowError,
   ValidationError,
@@ -36,5 +45,3 @@ export {
   ConcurrencyError,
   ReactorError,
 } from './errors.js'
-
-export { emit, schedule, retry, action, signal, pause, log, noop } from './effects.js'
