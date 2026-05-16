@@ -23,6 +23,7 @@ const initialState: VentureState = {
 
 const reducer = (state: VentureState, event: EventEnvelope): VentureState => {
   const p = event.payload as Record<string, unknown>
+  
   switch (event.type) {
     case 'VALIDATION_REQUESTED':
       return { ...state, status: 'validating', experimentId: p.experimentId as string, hypothesis: p.hypothesis as string }
