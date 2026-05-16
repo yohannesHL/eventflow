@@ -1,14 +1,16 @@
 export { createDatabase } from './database.js'
 export type { CreateDatabaseOptions, EventFlowDatabase } from './database.js'
-export type {
-  WorkflowsTable,
-  WorkflowEventsTable,
-  WorkflowSnapshotsTable,
-  HandlerExecutionsTable,
-  WorkflowLocksTable,
-  ScheduledEventsTable,
-  WorkflowProjectionsTable,
-  DeadLetterEventsTable,
-  WorkflowExecutionHistoryTable,
-} from './database.js'
+export { createPostgresStore } from './store.js'
+export type { PostgresStore } from './store.js'
 export { runMigrations, rollbackMigrations } from './migrations/index.js'
+export { createNotifyListener, notifyWorkflowReady, WORKFLOW_READY_CHANNEL } from './notify.js'
+export type { NotifyListener } from './notify.js'
+
+// Re-export query modules for advanced usage
+export * as workflowQueries from './queries/workflows.js'
+export * as eventQueries from './queries/events.js'
+export * as snapshotQueries from './queries/snapshots.js'
+export * as lockQueries from './queries/locks.js'
+export * as handlerQueries from './queries/handler-executions.js'
+export * as deadLetterQueries from './queries/dead-letter.js'
+export * as scheduledQueries from './queries/scheduled-events.js'

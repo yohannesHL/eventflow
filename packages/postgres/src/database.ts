@@ -1,8 +1,9 @@
+import type { Generated } from 'kysely'
 import { Kysely, PostgresDialect } from 'kysely'
 import pg from 'pg'
 
 export interface WorkflowsTable {
-  id: string
+  id: Generated<string>
   tenant_id: string
   name: string
   version: number
@@ -10,37 +11,37 @@ export interface WorkflowsTable {
   current_seq: number
   metadata: Record<string, unknown>
   correlation_id: string | null
-  created_at: Date
-  updated_at: Date
+  created_at: Generated<Date>
+  updated_at: Generated<Date>
 }
 
 export interface WorkflowEventsTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   type: string
   version: number
   sequence: number
-  global_sequence: number
+  global_sequence: Generated<number>
   payload: Record<string, unknown>
   metadata: Record<string, unknown>
   causation_id: string | null
   correlation_id: string | null
-  created_at: Date
+  created_at: Generated<Date>
 }
 
 export interface WorkflowSnapshotsTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   sequence: number
   state: Record<string, unknown>
   version: number
-  created_at: Date
+  created_at: Generated<Date>
 }
 
 export interface HandlerExecutionsTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   event_id: string
@@ -50,19 +51,19 @@ export interface HandlerExecutionsTable {
   result: Record<string, unknown> | null
   error: Record<string, unknown> | null
   attempts: number
-  executed_at: Date
+  executed_at: Generated<Date>
 }
 
 export interface WorkflowLocksTable {
   workflow_id: string
   worker_id: string
-  locked_at: Date
+  locked_at: Generated<Date>
   expires_at: Date
-  heartbeat_at: Date
+  heartbeat_at: Generated<Date>
 }
 
 export interface ScheduledEventsTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   event_type: string
@@ -70,22 +71,22 @@ export interface ScheduledEventsTable {
   scheduled_for: Date
   status: string
   cron_expr: string | null
-  created_at: Date
+  created_at: Generated<Date>
   fired_at: Date | null
 }
 
 export interface WorkflowProjectionsTable {
-  id: string
+  id: Generated<string>
   tenant_id: string
   projection_name: string
   last_global_seq: number
   state: Record<string, unknown>
   version: number
-  updated_at: Date
+  updated_at: Generated<Date>
 }
 
 export interface DeadLetterEventsTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   event_id: string | null
@@ -94,11 +95,11 @@ export interface DeadLetterEventsTable {
   attempts: number
   max_attempts: number
   payload: Record<string, unknown>
-  created_at: Date
+  created_at: Generated<Date>
 }
 
 export interface WorkflowExecutionHistoryTable {
-  id: string
+  id: Generated<string>
   workflow_id: string
   tenant_id: string
   event_id: string | null
@@ -109,7 +110,7 @@ export interface WorkflowExecutionHistoryTable {
   worker_id: string
   duration_ms: number | null
   attempt: number
-  started_at: Date
+  started_at: Generated<Date>
   completed_at: Date | null
 }
 
