@@ -1,0 +1,6 @@
+export { createProjection, applyEvent } from './projection.js'
+export type { ProjectionDefinition, ProjectorFn, CreateProjectionOptions } from './projection.js'
+export { createProjectionRunner } from './runner.js'
+export type { ProjectionRunner, ProjectionRunnerConfig } from './runner.js'
+export { loadCheckpoint, saveCheckpoint, resetCheckpoint } from './checkpoint.js'
+export { rebuildProjection } from './rebuild.js'
