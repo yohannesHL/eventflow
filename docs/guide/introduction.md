@@ -23,7 +23,7 @@ EventFlow is designed for:
 - **AI Agent Orchestration** — Coordinate multiple autonomous agents, track their progress, and handle long-running research or validation pipelines
 - **Business Process Automation** — Model approval workflows, document processing, or multi-step validation with human-in-the-loop checkpoints
 - **Async Validation Pipelines** — Run parallel validation tasks, aggregate results, and emit final decisions
-- **Experiment Tracking** — Track venture validation, A/B tests, or feature flags with full audit history
+- **Experiment Tracking** — Track experiment validation, A/B tests, or feature flags with full audit history
 
 ## Core Mental Model
 

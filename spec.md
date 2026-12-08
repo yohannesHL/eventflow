@@ -92,7 +92,7 @@ A pure function: `(state, event) => newState`. Deterministic. No side effects.
 - Pure computation only
 
 ```ts
-const reducer = (state: VentureState, event: VentureEvent): VentureState => {
+const reducer = (state: ExperimentState, event: ExperimentEvent): ExperimentState => {
   switch (event.type) {
     case 'VALIDATION_REQUESTED':
       return { ...state, status: 'validating' }
@@ -176,11 +176,11 @@ Signals produce a `SIGNAL_RECEIVED` event in the event log. Deterministic on rep
 ### Workflow Definition
 
 ```ts
-const ventureValidation = createWorkflow({
-  name: 'venture-validation',
+const experimentValidation = createWorkflow({
+  name: 'experiment-validation',
   version: 1,
   initialState: { status: 'pending', scores: [] },
-  schema: { state: VentureStateSchema, events: VentureEventMap },
+  schema: { state: ExperimentStateSchema, events: ExperimentEventMap },
   reducer,
   reactors: { ... },
 })
@@ -201,7 +201,7 @@ eventflow/
 ├── docs/                    # Documentation site (Astro/Starlight)
 ├── examples/                # Example apps
 │   ├── ai-agent-workflow/
-│   ├── venture-validation/
+│   ├── experiment-validation/
 │   ├── onboarding-pipeline/
 │   └── approval-workflow/
 ├── playground/              # Interactive workflow sandbox
@@ -587,7 +587,7 @@ Projections consume the global event stream and build read models (CQRS).
 
 ```ts
 const projection = createProjection({
-  name: 'venture-dashboard',
+  name: 'experiment-dashboard',
   version: 1,
   init: () => ({ totalExperiments: 0, avgScore: 0 }),
   projectors: {
@@ -691,7 +691,7 @@ On replay: `TIMER_FIRED` events are replayed from the log. Scheduler does NOT re
 - Worker with LISTEN/NOTIFY + polling
 - Client API
 - Testing package
-- Basic example (venture-validation)
+- Basic example (experiment-validation)
 
 ### v0.2 — Orchestration
 - Scheduler (timers + cron)

@@ -18,7 +18,7 @@ importers:
         specifier: ^3.2.0
         version: 3.2.4(@types/node@25.8.0)
 
-  apps/docs:
+  docs:
     devDependencies:
       vitepress:
         specifier: ^1.6.0
@@ -27,7 +27,7 @@ importers:
         specifier: ^3.5.0
         version: 3.5.34(typescript@5.9.3)
 
-  apps/examples/ai-agent-workflow:
+  examples/ai-agent-workflow:
     dependencies:
       '@eventflow/core':
         specifier: workspace:*
@@ -43,7 +43,7 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
-  apps/examples/venture-validation:
+  examples/experiment-validation:
     dependencies:
       '@eventflow/client':
         specifier: workspace:*

@@ -1,11 +1,11 @@
-# Venture Validation Example
+# Experiment Validation Example
 
-This example shows how to build an AI-powered venture validation workflow.
+This example shows how to build an AI-powered experiment validation workflow.
 
 ## Overview
 
 The workflow:
-1. Accepts a venture hypothesis
+1. Accepts a experiment hypothesis
 2. Dispatches AI agents to score it across dimensions
 3. Aggregates scores into a final recommendation
 4. Requests human review if needed
@@ -16,7 +16,7 @@ The workflow:
 ```ts
 import { createWorkflow, emit, schedule } from '@eventflow/core'
 
-interface VentureState {
+interface ExperimentState {
   status: 'pending' | 'validating' | 'scoring' | 'awaiting_review' | 'approved' | 'rejected'
   experimentId: string | null
   hypothesis: string | null
@@ -26,8 +26,8 @@ interface VentureState {
   validator: string | null
 }
 
-export const ventureValidation = createWorkflow<VentureState>({
-  name: 'venture-validation',
+export const experimentValidation = createWorkflow<ExperimentState>({
+  name: 'experiment-validation',
   version: 1,
   initialState: {
     status: 'pending',
@@ -110,7 +110,7 @@ export const ventureValidation = createWorkflow<VentureState>({
 ## Running the Example
 
 ```bash
-cd apps/examples/venture-validation
+cd apps/examples/experiment-validation
 pnpm install
 pnpm start
 ```
@@ -120,11 +120,11 @@ pnpm start
 ```ts
 import { describe, it, expect } from 'vitest'
 import { createTestHarness } from '@eventflow/testing'
-import { ventureValidation } from './workflow.js'
+import { experimentValidation } from './workflow.js'
 
-describe('Venture Validation', () => {
+describe('Experiment Validation', () => {
   it('should complete validation with scores', async () => {
-    const harness = createTestHarness(ventureValidation)
+    const harness = createTestHarness(experimentValidation)
     
     await harness
       .given([])
