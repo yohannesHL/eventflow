@@ -198,14 +198,13 @@ const ventureValidation = createWorkflow({
 
 ```
 eventflow/
-├── apps/
-│   ├── docs/                    # Documentation site (Astro/Starlight)
-│   ├── examples/                # Example apps
-│   │   ├── ai-agent-workflow/
-│   │   ├── venture-validation/
-│   │   ├── onboarding-pipeline/
-│   │   └── approval-workflow/
-│   └── playground/              # Interactive workflow sandbox
+├── docs/                    # Documentation site (Astro/Starlight)
+├── examples/                # Example apps
+│   ├── ai-agent-workflow/
+│   ├── venture-validation/
+│   ├── onboarding-pipeline/
+│   └── approval-workflow/
+├── playground/              # Interactive workflow sandbox
 ├── packages/
 │   ├── core/                    # Workflow defs, reducers, effect types, signals, actions
 │   ├── runtime/                 # Execution engine: effect executor, replay, determinism
@@ -218,7 +217,7 @@ eventflow/
 │   ├── observability/           # Tracing, execution history, OpenTelemetry
 │   ├── testing/                 # Replay, simulation, test harness
 │   └── react-devtools/          # Optional React dev panel (stub initially)
-├── infrastructure/
+├── infras/
 │   ├── docker/
 │   │   ├── Dockerfile
 │   │   └── docker-compose.yml

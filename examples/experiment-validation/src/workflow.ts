@@ -1,7 +1,7 @@
 import { createWorkflow, emit, schedule } from '@eventflow/core'
 import type { EventEnvelope } from '@eventflow/core'
 
-export interface VentureState {
+export interface ExperimentState {
   status: 'pending' | 'validating' | 'scoring' | 'awaiting_review' | 'approved' | 'rejected' | 'timed_out'
   experimentId: string | null
   hypothesis: string | null
@@ -11,7 +11,7 @@ export interface VentureState {
   validator: string | null
 }
 
-const initialState: VentureState = {
+const initialState: ExperimentState = {
   status: 'pending',
   experimentId: null,
   hypothesis: null,
@@ -21,7 +21,7 @@ const initialState: VentureState = {
   validator: null,
 }
 
-const reducer = (state: VentureState, event: EventEnvelope): VentureState => {
+const reducer = (state: ExperimentState, event: EventEnvelope): ExperimentState => {
   const p = event.payload as Record<string, unknown>
   
   switch (event.type) {
@@ -50,8 +50,8 @@ const reducer = (state: VentureState, event: EventEnvelope): VentureState => {
   }
 }
 
-export const ventureValidation = createWorkflow<VentureState>({
-  name: 'venture-validation',
+export const experimentValidation = createWorkflow<ExperimentState>({
+  name: 'experiment-validation',
   version: 1,
   initialState,
   reducer,
