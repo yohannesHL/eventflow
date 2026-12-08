@@ -6,13 +6,12 @@
 
 EventFlow is a TypeScript-first workflow engine built on append-only event sourcing. It provides durable workflow orchestration, deterministic state management, and replayability — backed by PostgreSQL as the single source of truth.
 
+> This project is in active development and is currently in alpha. Its APIs may change significantly, and it is not yet ready for production use.
+
 ## Why EventFlow?
 
 Traditional workflow engines require complex infrastructure — Kafka, Temporal, RabbitMQ. EventFlow gives you durable, event-sourced workflows with **just PostgreSQL**.
 
-```
-Action → Validation → Event(s) → Reducer → State → Reactors → Effects → More Events
-```
 
 ## Features
 
