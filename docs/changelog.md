@@ -33,8 +33,8 @@ Initial release — complete framework scaffold.
 
 ### Examples
 
-- Venture validation workflow
 - AI agent orchestration
+- Experiment validation workflow
 
 ### Documentation
 

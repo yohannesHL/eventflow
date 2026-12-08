@@ -14,7 +14,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/introduction' },
       { text: 'API', link: '/api/core' },
-      { text: 'Examples', link: '/examples/venture-validation' },
+      { text: 'Examples', link: '/examples/experiment-validation' },
       {
         text: 'v0.1.0',
         items: [
@@ -78,7 +78,7 @@ export default defineConfig({
         {
           text: 'Examples',
           items: [
-            { text: 'Venture Validation', link: '/examples/venture-validation' },
+            { text: 'Experiment Validation', link: '/examples/experiment-validation' },
             { text: 'AI Agent Orchestration', link: '/examples/ai-agent' },
           ],
         },
